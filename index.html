@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПРОСТО ВИКТОРИНА | заходунь</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Страничка входа -->
+    <div id="screen-join" class="screen-active">
+        <h1>ПРОСТО ВИКТОРИНА</h1>
+        <h2>Введите код комнаты и ник</h2>
+        <p>Введи его с экрана</p>
+        <input type="text" id="room-code" placeholder="Код (1234)" maxlength="4" required>
+        <input type="text" id="player_name" placeholder="Твой крутой НИК" required>
+        <button onclick="joinRoom()">Войдите!</button>
+        <div id="join_error" style="color: red; margin-top: 20px;"></div>
+    </div>
+    <!--Страничка ожидания-->
+    <div id="screen-waiting" class="screen">
+        <h1>ждем, когда vip начнет игру</h1>
+        <div class="room-code" id="display-room-code">----</div>
+        <h2>откинься пока, просто ждем пока</h2>
+        <div class="meme-text" id="meme-text">Пока скачай месенджер MAX, без него ни куда</div>
+        <h3>Наши подопотные:</h3>
+        <ul class="player-list" id="player-list"></ul>
+        <button onclick="copyRoomCode()">Скопипасти этот код</button>
+    </div>
+    <!--Старничка вопроса-->
+    <div id="screen-question" class="screen">
+        <h3 id="player_name">?</h3>
+        <div class="player_score">0</div>
+        <h2 id="question-text">Щас машину починим...</h2>
+        <div class="timer" id="timer">20</div>
+        <div class="answers" id="answers conteiner">
+            <!--здесь будут ответики-->
+        </div>
+        <div class="meme-text" id="question-meme">ЩАС ПЕЛЬМЕНИ СЪЕДЯТ!</div>
+    </div>
+
+    <!--Страничка результатов-->
+    <div class="screen" id="screen-results">
+        <h1>Результаты</h1>
+        <h2 id="result title">Результаты раунда (видишь на экране)</h2>
+        <div class="meme-text" id="result-meme">Хочешь поделится? <a href="#">Нажми сюда</a></div>
+        <button onclick="continueGame()">Ну че? по-новой?</button>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
